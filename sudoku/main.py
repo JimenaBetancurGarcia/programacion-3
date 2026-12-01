@@ -28,5 +28,5 @@ def main():
         print(error)
 
 
-if name == "main":
+if __name__ == "__main__":
     main()
