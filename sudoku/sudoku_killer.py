@@ -121,8 +121,12 @@ class SudokuKillerCSP:
         generar([], set(DIGITOS), suma)
         return resultados
 
-    def revisar_jaula(self, dominios, suma, casillas):
-        """Filtra dominios usando las combinaciones validas de la jaula."""
+   def revisar_jaula(self, dominios, suma, casillas):
+        """Filtra dominios usando las combinaciones validas de la jaula.
+
+        Retorna None si hay contradiccion, True si algun dominio cambio
+        y False si no hubo cambios.
+        """
         combinaciones = self.combinaciones_jaula(suma, len(casillas))
         validas = []
 
@@ -136,20 +140,20 @@ class SudokuKillerCSP:
                 validas.append(combinacion)
 
         if not validas:
-            return False
+            return None
 
         cambio = False
         for indice, casilla in enumerate(casillas):
             valores_posibles = {combinacion[indice] for combinacion in validas}
             nuevo_dominio = dominios[casilla] & valores_posibles
             if not nuevo_dominio:
-                return False
+                return None
             if nuevo_dominio != dominios[casilla]:
                 dominios[casilla] = nuevo_dominio
                 cambio = True
 
         return cambio
-
+       
     def consistencia_global(self, dominios):
       
         cambio = True
