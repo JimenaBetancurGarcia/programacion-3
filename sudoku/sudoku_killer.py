@@ -184,7 +184,7 @@ class SudokuKillerCSP:
             # Restricciones de las jaulas.
             for suma, casillas in self.jaulas:
                 resultado = self.revisar_jaula(dominios, suma, casillas)
-                if resultado is False:
+                if resultado is None:
                     return False
                 if resultado:
                     cambio = True
